@@ -1,0 +1,53 @@
+`timescale 1ns/1ps
+// Same-board HMIC_S v1.10: x16, row15/column10/bank3, 25MHz reference,
+// 1050Mbps actual data rate, 131.25MHz native UI. Vendor sources remain unedited.
+module ddr1_phy (
+    input wire ref_clk, resetn,
+    output wire core_clk, ddr_init_done, pll_lock, phy_pll_lock, init_fail,
+    input wire [27:0] axi_awaddr, axi_araddr,
+    input wire axi_awuser_ap, axi_aruser_ap, axi_awvalid, axi_arvalid,
+    input wire [3:0] axi_awuser_id, axi_aruser_id, axi_awlen, axi_arlen,
+    output wire axi_awready, axi_arready, axi_wready,
+    input wire [127:0] axi_wdata,
+    input wire [15:0] axi_wstrb,
+    output wire [3:0] axi_wusero_id, axi_rid,
+    output wire axi_wusero_last, axi_rlast, axi_rvalid,
+    output wire [127:0] axi_rdata,
+    output wire mem_cs_n, mem_rst_n, mem_ck, mem_ck_n, mem_cke,
+    output wire mem_ras_n, mem_cas_n, mem_we_n, mem_odt,
+    output wire [14:0] mem_a,
+    output wire [2:0] mem_ba,
+    inout wire [1:0] mem_dqs, mem_dqs_n,
+    inout wire [15:0] mem_dq,
+    output wire [1:0] mem_dm
+);
+    ddr3 I_ips_ddr_top (
+        .ref_clk(ref_clk), .resetn(resetn), .core_clk(core_clk),
+        .ddr_init_done(ddr_init_done), .pll_lock(pll_lock), .phy_pll_lock(phy_pll_lock),
+        .gpll_lock(), .rst_gpll_lock(), .ddrphy_cpd_lock(),
+        .axi_awaddr(axi_awaddr), .axi_awuser_ap(axi_awuser_ap), .axi_awuser_id(axi_awuser_id),
+        .axi_awlen(axi_awlen), .axi_awready(axi_awready), .axi_awvalid(axi_awvalid),
+        .axi_wdata(axi_wdata), .axi_wstrb(axi_wstrb), .axi_wready(axi_wready),
+        .axi_wusero_id(axi_wusero_id), .axi_wusero_last(axi_wusero_last),
+        .axi_araddr(axi_araddr), .axi_aruser_ap(axi_aruser_ap), .axi_aruser_id(axi_aruser_id),
+        .axi_arlen(axi_arlen), .axi_arready(axi_arready), .axi_arvalid(axi_arvalid),
+        .axi_rdata(axi_rdata), .axi_rid(axi_rid), .axi_rlast(axi_rlast), .axi_rvalid(axi_rvalid),
+        .apb_clk(ref_clk), .apb_rst_n(resetn), .apb_sel(1'b0), .apb_enable(1'b0),
+        .apb_addr(8'b0), .apb_write(1'b0), .apb_wdata(16'b0), .apb_ready(), .apb_rdata(),
+        .mem_cs_n(mem_cs_n), .mem_rst_n(mem_rst_n), .mem_ck(mem_ck), .mem_ck_n(mem_ck_n),
+        .mem_cke(mem_cke), .mem_ras_n(mem_ras_n), .mem_cas_n(mem_cas_n), .mem_we_n(mem_we_n),
+        .mem_odt(mem_odt), .mem_a(mem_a), .mem_ba(mem_ba), .mem_dqs(mem_dqs), .mem_dqs_n(mem_dqs_n),
+        .mem_dq(mem_dq), .mem_dm(mem_dm),
+        .dbg_gate_start(1'b0), .dbg_cpd_start(1'b0), .dbg_ddrphy_rst_n(1'b1),
+        .dbg_gpll_scan_rst(1'b0), .samp_position_dyn_adj(1'b0),
+        .init_samp_position_even(16'b0), .init_samp_position_odd(16'b0),
+        .wrcal_position_dyn_adj(1'b0), .init_wrcal_position(16'b0),
+        .force_read_clk_ctrl(1'b0), .init_slip_step(8'b0), .init_read_clk_ctrl(6'b0),
+        .debug_calib_ctrl(), .dbg_slice_status(), .dbg_slice_state(), .debug_data(),
+        .dbg_dll_upd_state(), .debug_gpll_dps_phase(), .dbg_rst_dps_state(),
+        .dbg_tran_err_rst_cnt(), .dbg_ddrphy_init_fail(init_fail),
+        .debug_cpd_offset_adj(1'b0), .debug_cpd_offset_dir(1'b0), .debug_cpd_offset(10'b0),
+        .debug_dps_cnt_dir0(), .debug_dps_cnt_dir1(), .ck_dly_en(1'b0),
+        .init_ck_dly_step(8'b0), .ck_dly_set_bin(), .align_error(), .debug_rst_state(), .debug_cpd_state()
+    );
+endmodule

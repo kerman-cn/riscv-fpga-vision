@@ -1,0 +1,22 @@
+{
+  "blocks": 8019,
+  "boxes": [
+    [
+      2388998,
+      1869587,
+      4092091,
+      4093422,
+      28465
+    ]
+  ],
+  "cycles_ai": 584533413,
+  "cycles_total": 606567346,
+  "seconds_at_25mhz": 24.26269384,
+  "status": "fpga_single_face_passed_rk_pending",
+  "jobs": 1078,
+  "rk_dma_tested": false,
+  "hdmi_display_tested": false,
+  "origin": "physical_board",
+  "input_width": 96,
+  "input_height": 96
+}

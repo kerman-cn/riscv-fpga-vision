@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "origin": "physical_board",
+  "isa": "RV32IM_Zicsr",
+  "profiles": {
+    "25": {
+      "clock_hz": 25000000,
+      "comparability_group": "evolve5_balanced_immediate",
+      "rounds": 3,
+      "modes": {
+        "performance": {
+          "iterations": 2048,
+          "cycles_each_round": [
+            547662076,
+            547662076,
+            547662076
+          ],
+          "seconds": "21.90648304",
+          "cycle_cv": 0,
+          "crc_ok": true,
+          "duration_ok": true,
+          "coremark": "93.48830646436800199398871650",
+          "coremark_per_mhz": "3.739532258574720079759548660"
+        },
+        "validation": {
+          "iterations": 2048,
+          "cycles_each_round": [
+            549148901,
+            549148901,
+            549148901
+          ],
+          "seconds": "21.96595604",
+          "cycle_cv": 0,
+          "crc_ok": true,
+          "duration_ok": true
+        }
+      },
+      "result_sha256": "19fcb12cbeab551889044994b74eb6de85e64ae81867b7d86950892fbfa67dbf"
+    },
+    "40": {
+      "clock_hz": 40000000,
+      "comparability_group": "front2_banked_registered",
+      "rounds": 3,
+      "modes": {
+        "performance": {
+          "iterations": 2048,
+          "cycles_each_round": [
+            562597824,
+            562597824,
+            562597824
+          ],
+          "seconds": "14.0649456",
+          "cycle_cv": 0,
+          "crc_ok": true,
+          "duration_ok": true,
+          "coremark": "145.6102325770815636855360464",
+          "coremark_per_mhz": "3.640255814427039092138401161"
+        },
+        "validation": {
+          "iterations": 2048,
+          "cycles_each_round": [
+            564038732,
+            564038732,
+            564038732
+          ],
+          "seconds": "14.1009683",
+          "cycle_cv": 0,
+          "crc_ok": true,
+          "duration_ok": true
+        }
+      },
+      "result_sha256": "2c48cc99e65c4e64d206c1f3e2a1af7fdcb322cc4dac3ac826260a6ce060c2fa"
+    }
+  },
+  "comparison_limit": "cm25 is EVOLVE5 immediate recovery; cm40 is FRONT2 registered recovery; different comparability groups. Validation confirms correctness and does not supply the official CoreMark score."
+}

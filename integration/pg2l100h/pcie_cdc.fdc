@@ -1,0 +1,12 @@
+set_clock_uncertainty 0.200 [get_clocks {pclk_div2}]
+set_false_path -to [get_cells {pcie.bridge.ui_grant_meta pcie.bridge.pcie_bad_meta pcie.bridge.grant_echo_meta}]
+set_max_delay 5.500 -datapath_only -from [get_cells {pcie.bridge.fifo.u_ip.u_fifo.U_ipm2l_fifo_ctrl.ASYN_CTRL.wptr*}] -to [get_cells {pcie.bridge.fifo.u_ip.u_fifo.U_ipm2l_fifo_ctrl.ASYN_CTRL.rwptr1*}]
+set_max_delay 5.500 -datapath_only -from [get_cells {pcie.bridge.fifo.u_ip.u_fifo.U_ipm2l_fifo_ctrl.ASYN_CTRL.rptr*}] -to [get_cells {pcie.bridge.fifo.u_ip.u_fifo.U_ipm2l_fifo_ctrl.ASYN_CTRL.wrptr1*}]
+set_clock_groups -asynchronous -group [get_clocks {pcie_ref_clk}] -group [get_clocks {pclk pclk_div2}]
+set_false_path -from [get_clocks {pclk_div2}] -to [get_cells {pcie.bridge.ui_reset_meta pcie.bridge.ui_reset_sync}]
+set_false_path -from [get_clocks {ref_clk}] -to [get_cells {pcie.dma_reset_meta pcie.dma_reset_sync}]
+# Board reset asserts asynchronously. The two bridge reset flops release on pclk_div2.
+set_false_path -from [get_clocks {ref_clk}] -to [get_cells {pcie.bridge.pcie_reset_meta pcie.bridge.pcie_reset_sync}]
+set_false_path -from [get_ports {perst_n}]
+set_false_path -to [get_cells {display.image_meta}]
+set_false_path -from [get_clocks {ref_clk}] -to [get_cells {display.reset_meta display.reset_sync}]

@@ -1,0 +1,12 @@
+/build/
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+*.jou
+*.wdb
+*.sbit
+*.bit
+*.elf
+*.bin
+*.zip
